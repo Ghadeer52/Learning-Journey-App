@@ -39,7 +39,7 @@ Built with SwiftUI for the Apple Developer Academy challenge.
 - `StreakManager` never reads the clock. The current date is passed in, so the rules are easy to test.
 - Logged days are saved in a dictionary with "yyyy-MM-dd" keys. "Logged today" is calculated, never saved.
 
-## What it uses
+## Technologies
 
 - SwiftUI, `@Observable`, `@AppStorage`, `@Environment`
 - Liquid Glass (`glassEffect`, the `glass` button style, `GlassEffectContainer`)
@@ -50,7 +50,16 @@ Built with SwiftUI for the Apple Developer Academy challenge.
 
 ## Tests
 
-`LearningAppTests` checks the rules in `StreakManager`: the 32-hour reset, the midnight rule, the freeze limits, and whether a goal is reached or missed. Run them with Cmd+U.
+`LearningAppTests/StreakManagerTests.swift` uses Swift Testing and checks the rules in `StreakManager`. Run them with Cmd+U.
+
+| Area | What is checked |
+|---|---|
+| 32-hour reset | No reset with nothing logged, skipping one day keeps the streak, exactly 32 hours does not reset, more than 32 hours resets |
+| Midnight rule | "Logged today" is true on the same day, and the buttons come back after 12 AM |
+| Freeze limits | 2 for a week, 8 for a month, 96 for a year |
+| Goal status | Reached, in progress, missed, days before the start do not count, a month goal from the 31st ends on the last day of February |
+
+**Result:** 24 tests ran (the 17 test functions, with some run once per input), and all 24 passed. 0 failed, 0 skipped.
 
 ## Choices to know about
 
